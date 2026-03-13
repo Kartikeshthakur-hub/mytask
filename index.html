@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern To-Do App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header>
+            <h1>My Tasks</h1>
+            <p class="subtitle">Stay productive, stay focused.</p>
+        </header>
+
+        <section class="input-section">
+            <form id="task-form">
+                <div class="input-group">
+                    <input type="text" id="task-input" placeholder="What needs to be done?" autocomplete="off" required>
+                    <button type="submit" id="add-btn" aria-label="Add task">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="tasks-section">
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+            
+            <div id="loading" class="loading-spinner">
+                <i class="fas fa-circle-notch fa-spin"></i> Loading tasks...
+            </div>
+
+            <ul id="task-list" class="task-list hidden">
+                <!-- Tasks will be injected here via JavaScript -->
+            </ul>
+
+            <div class="stats">
+                <span id="task-count">0 tasks left</span>
+                <button id="clear-completed" class="clear-btn hidden">Clear completed</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
